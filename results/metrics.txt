@@ -1,0 +1,13 @@
+design_name = event_counter
+flow_status = flow completed
+STD_CELL_LIBRARY = sky130_fd_sc_hd
+CLOCK_PERIOD = 10
+DIEAREA_mm^2 = 0.01
+synth_cell_count = 44
+wire_length = 1259
+vias = 407
+tritonRoute_violations = 0
+Magic_violations = 0
+lvs_total_errors = 0
+pin_antenna_violations = 0
+net_antenna_violations = 0

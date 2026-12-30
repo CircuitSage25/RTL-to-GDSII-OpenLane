@@ -1,0 +1,3 @@
+VCD info: dumpfile build/trace.vcd opened for output.
+PASS 540 cycles, 40 disabled, 7 increments blocked at full
+tb/bench.sv:30: $finish called at 5400000 (1ps)
