@@ -1,0 +1,17 @@
+[size] 1490 375
+[pos] 20 20
+*-14 2556000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[timestart] 2510000
+[sst_width] 1
+[signals_width] 302
+[sst_expanded] 0
+@28
+tb.clk
+@28
+tb.clear
+@28
+tb.enable
+@22
+tb.count[7:0]
+@28
+tb.full

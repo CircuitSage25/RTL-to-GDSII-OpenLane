@@ -11,8 +11,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Install simulation tools
-        run: sudo apt-get update -qq && sudo apt-get install -y iverilog yosys
-      - run: make verify
+        run: sudo apt-get update -qq && sudo apt-get install -y iverilog yosys gtkwave imagemagick xdotool xvfb xauth python3-pil fonts-dejavu-core
+      - run: python3 -m pip install gdstk==0.9.61 Pillow
+      - run: make verify evidence
       - name: Install OpenLane and the pinned SKY130 PDK
         run: make setup
       - name: Route and check the layout
@@ -20,4 +21,16 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: sky130-layout
-          path: build/export/
+          path: |
+            build/export/
+            build/report/
+            build/trace.vcd
+      - name: Export review copies
+        run: |
+          python3 - <<'PY'
+          import base64,pathlib
+          for p in sorted(pathlib.Path('build/report').glob('*')):
+              encoded=base64.b64encode(p.read_bytes()).decode()
+              for start in range(0,len(encoded),900):
+                  print('REPORT',p.name,encoded[start:start+900])
+          PY

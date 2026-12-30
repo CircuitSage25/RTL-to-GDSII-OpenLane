@@ -36,3 +36,11 @@ layout:
 	cp -r $(RUN)/reports build/export/
 	cat $(RUN)/reports/metrics.csv
 	ls -R $(RUN)/reports/signoff
+	python3 scripts/layout.py $(RUN)
+
+.PHONY: evidence
+evidence:
+	mkdir -p build/report
+	cp build/summary.txt build/report/
+	/usr/bin/python3 scripts/reference.py
+	xvfb-run -a -s '-screen 0 1600x850x24' bash scripts/capture.sh
