@@ -1,0 +1,23 @@
+name: SKY130 implementation
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install simulation tools
+        run: sudo apt-get update -qq && sudo apt-get install -y iverilog yosys
+      - run: make verify
+      - name: Install OpenLane and the pinned SKY130 PDK
+        run: make setup
+      - name: Route and check the layout
+        run: make layout
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sky130-layout
+          path: build/export/
