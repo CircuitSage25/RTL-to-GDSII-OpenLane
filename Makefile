@@ -43,4 +43,4 @@ evidence:
 	mkdir -p build/report
 	cp build/summary.txt build/report/
 	/usr/bin/python3 scripts/reference.py
-	xvfb-run -a -s '-screen 0 1600x850x24' bash scripts/capture.sh
+	timeout -k 5 35 xvfb-run -a -s '-screen 0 1600x850x24' bash scripts/capture.sh
